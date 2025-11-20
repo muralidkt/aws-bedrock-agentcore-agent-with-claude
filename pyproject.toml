@@ -1,0 +1,104 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aws-bedrock-agentcore-agent-with-claude"
+dynamic = ["version"]
+description = ''
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+keywords = []
+authors = [
+  { name = "Murali K", email = "muralidkt@gmail.com" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = []
+
+[project.urls]
+Documentation = "https://github.com/U.N. Owen/aws-bedrock-agentcore-agent-with-claude#readme"
+Issues = "https://github.com/U.N. Owen/aws-bedrock-agentcore-agent-with-claude/issues"
+Source = "https://github.com/U.N. Owen/aws-bedrock-agentcore-agent-with-claude"
+
+[tool.hatch.version]
+path = "src/aws_bedrock_agentcore_agent_with_claude/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/aws_bedrock_agentcore_agent_with_claude tests}"
+
+[tool.coverage.run]
+source_pkgs = ["aws_bedrock_agentcore_agent_with_claude", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/aws_bedrock_agentcore_agent_with_claude/__about__.py",
+]
+
+
+[tool.hatch.envs.default]
+dependencies = [
+  
+]
+skip-install = true
+
+[tool.hatch.envs.default.scripts]
+push = """
+set -- {args}
+if [ -z "$1" ]; then
+  echo "Error: Branch name is required. Usage: hatch run push <branch-name> <commit-message>"
+  exit 1
+fi
+if [ -z "$2" ]; then
+  echo "Error: Commit message is required. Usage: hatch run push <branch-name> <commit-message>"
+  exit 1
+fi
+BRANCH_NAME="$1"
+COMMIT_MESSAGE="$2"
+git checkout -B "$BRANCH_NAME"
+git add -A
+git commit -m "$COMMIT_MESSAGE"
+git push -u origin "$BRANCH_NAME"
+gh pr create --fill --base main || echo 'Manually create PR if gh cli not available'
+"""
+
+[tool.hatch.envs.dev]
+dependencies = [
+  "claude-agent-sdk",
+]
+
+[tool.hatch.envs.dev.scripts]
+app = "python src/aws_bedrock_agentcore_agent_with_claude/agent/agent.py"
+
+[tool.hatch.envs.server]
+dependencies = [
+  "claude-agent-sdk",
+]
+
+[tool.hatch.envs.server.scripts]
+app = "python src/aws_bedrock_agentcore_agent_with_claude/agent/agent.py"
+
+[tool.coverage.paths]
+aws_bedrock_agentcore_agent_with_claude = ["src/aws_bedrock_agentcore_agent_with_claude", "*/aws-bedrock-agentcore-agent-with-claude/src/aws_bedrock_agentcore_agent_with_claude"]
+tests = ["tests", "*/aws-bedrock-agentcore-agent-with-claude/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
