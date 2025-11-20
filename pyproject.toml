@@ -78,7 +78,7 @@ DEFAULT_BRANCH=$(git remote show origin 2>/dev/null | grep 'HEAD branch' | cut -
 if [ -z "$DEFAULT_BRANCH" ]; then
   DEFAULT_BRANCH="main"
 fi
-gh pr create --fill --base "$DEFAULT_BRANCH" 2>/dev/null || echo 'Manually create PR if gh cli not available or base branch does not exist'
+gh pr create --title "$COMMIT_MESSAGE" --body "Automated PR created via hatch push script" --base "$DEFAULT_BRANCH" 2>/dev/null || echo 'Manually create PR if gh cli not available or base branch does not exist'
 """
 
 [tool.hatch.envs.dev]
