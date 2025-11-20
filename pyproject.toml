@@ -73,7 +73,12 @@ git checkout -B "$BRANCH_NAME"
 git add -A
 git commit -m "$COMMIT_MESSAGE"
 git push -u origin "$BRANCH_NAME"
-gh pr create --fill --base main || echo 'Manually create PR if gh cli not available'
+# Try to detect default branch (main or master)
+DEFAULT_BRANCH=$(git remote show origin 2>/dev/null | grep 'HEAD branch' | cut -d' ' -f5)
+if [ -z "$DEFAULT_BRANCH" ]; then
+  DEFAULT_BRANCH="main"
+fi
+gh pr create --fill --base "$DEFAULT_BRANCH" 2>/dev/null || echo 'Manually create PR if gh cli not available or base branch does not exist'
 """
 
 [tool.hatch.envs.dev]
